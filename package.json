@@ -1,0 +1,32 @@
+{
+  "name": "simon-leo-alexander-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production portfolio for Simon Leo Alexander — Senior Full Stack Developer & AI Engineer",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "install:all": "npm --prefix frontend install && npm --prefix backend install"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.2",
+    "mongoose": "^8.3.4",
+    "nodemailer": "^6.9.13"
+  },
+  "keywords": [
+    "full-stack-developer",
+    "ai-engineer",
+    "react",
+    "nodejs",
+    "express",
+    "mongodb",
+    "computer-vision",
+    "portfolio"
+  ],
+  "author": "Simon Leo Alexander"
+}
