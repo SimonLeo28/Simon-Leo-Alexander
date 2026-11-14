@@ -3,13 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "description": "Production portfolio for Simon Leo Alexander — Senior Full Stack Developer & AI Engineer",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
   "scripts": {
     "dev": "npm --prefix frontend run dev",
     "dev:backend": "npm --prefix backend run dev",
     "dev:frontend": "npm --prefix frontend run dev",
     "build": "npm --prefix frontend run build",
     "start": "npm --prefix backend start",
-    "install:all": "npm --prefix frontend install && npm --prefix backend install"
+    "install:all": "npm install"
   },
   "dependencies": {
     "cors": "^2.8.5",
