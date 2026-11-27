@@ -159,7 +159,7 @@ export default defineConfig(({ mode }) => {
         output: {
           manualChunks: {
             'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-            'ui-vendor': ['framer-motion', 'lucide-react', 'swiper'],
+            'ui-vendor': ['framer-motion', 'lucide-react'],
             'http-vendor': ['axios'],
           },
         },

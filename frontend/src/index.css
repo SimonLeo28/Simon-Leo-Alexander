@@ -74,26 +74,6 @@
   }
 }
 
-/* Swiper custom */
-.swiper-pagination-bullet {
-  @apply bg-gray-400 dark:bg-gray-600 opacity-100;
-  width: 6px !important;
-  height: 6px !important;
-  transition: all 0.3s ease;
-}
-.swiper-pagination-bullet-active {
-  @apply bg-accent;
-  width: 24px !important;
-  border-radius: 3px !important;
-}
-
-/* Grid background */
-.grid-bg {
-  background-image: linear-gradient(rgba(0, 242, 254, 0.035) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(0, 242, 254, 0.035) 1px, transparent 1px);
-  background-size: 50px 50px;
-}
-
 /* Glow orb */
 .orb {
   position: absolute;

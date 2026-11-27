@@ -2,13 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { getProjects } from '../../services/api';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Pagination, Navigation } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/pagination';
-import 'swiper/css/navigation';
-import { Github, ExternalLink, ArrowLeft, ArrowRight } from 'lucide-react';
-import TiltCard from '../effects/TiltCard';
+import { Github, ExternalLink } from 'lucide-react';
 
 // const FALLBACK = [
 //   {
@@ -209,109 +203,100 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        {/* Swiper */}
+        {/* Project grid */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }} animate={isInView ? { opacity: 1, y: 0 } : {}}
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.2, duration: 0.7 }}
-          className="relative"
+          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
         >
-          <Swiper
-            modules={[Autoplay, Pagination, Navigation]}
-            spaceBetween={24}
-            slidesPerView={1}
-            autoplay={{ delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }}
-            pagination={{ clickable: true, el: '.swiper-pagination-custom' }}
-            navigation={{ prevEl: '.swiper-btn-prev', nextEl: '.swiper-btn-next' }}
-            breakpoints={{
-              640: { slidesPerView: 1.5 },
-              900: { slidesPerView: 2.2 },
-              1200: { slidesPerView: 2.8 },
-            }}
-            className="pb-12"
-          >
-            {projects.map((project, i) => (
-              <SwiperSlide key={i} className="h-auto">
-                <TiltCard maxTilt={5} className="h-full">
-                  <div className="rounded-2xl border border-gray-200 dark:border-surface-border bg-gray-50 dark:bg-surface-card overflow-hidden group h-full flex flex-col justify-between shadow-lg shadow-black/5 hover:border-accent/40 transition-colors">
-                    {/* Cover Image & Overlay */}
-                    <div className="h-48 relative overflow-hidden bg-surface-dark shrink-0">
-                      {project.image ? (
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div className={`w-full h-full bg-gradient-to-br ${COVERS[i % COVERS.length]} flex items-center justify-center`}>
-                          <div className="absolute inset-0 grid-bg opacity-40" />
-                          <div className="relative z-10 font-display font-bold text-3xl text-white/20 select-none">
-                            {String(i + 1).padStart(2, '0')}
+          {projects.map((project, i) => {
+            const isFeatured = i === 0;
+            const projectUrl = project.liveUrl || project.githubUrl;
+            const linkLabel = project.liveUrl
+              ? `Open ${project.title} live project`
+              : `View ${project.title} on GitHub`;
+
+            return (
+              <motion.article
+                key={`${project.title}-${i}`}
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: Math.min(0.08 * i, 0.48), duration: 0.45 }}
+                className={`group relative h-full ${isFeatured ? 'sm:col-span-2 lg:col-span-2' : ''}`}
+              >
+                {projectUrl ? (
+                  <a
+                    href={projectUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={linkLabel}
+                    className="block h-full rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-white dark:focus-visible:ring-offset-surface-dark"
+                  >
+                    <div className="h-full overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 shadow-lg shadow-black/5 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-accent/50 group-hover:shadow-xl group-hover:shadow-accent/10 dark:border-surface-border dark:bg-surface-card">
+                      <div className={`relative overflow-hidden bg-surface-dark ${isFeatured ? 'h-64 md:h-72' : 'h-52'}`}>
+                        {project.image ? (
+                          <img
+                            src={project.image}
+                            alt={`${project.title} project preview`}
+                            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${COVERS[i % COVERS.length]}`}>
+                            <div className="absolute inset-0 grid-bg opacity-40" />
+                            <span className="relative z-10 font-display text-4xl font-bold text-white/25" aria-hidden="true">
+                              {String(i + 1).padStart(2, '0')}
+                            </span>
                           </div>
+                        )}
+
+                        <div className="absolute inset-0 bg-gradient-to-t from-surface-card via-surface-card/20 to-black/20" />
+                        <div className="absolute left-4 top-4 rounded-md border border-white/20 bg-surface-dark/70 px-2.5 py-1 font-mono text-[11px] text-white/90 backdrop-blur-md">
+                          #{String(i + 1).padStart(2, '0')}
                         </div>
-                      )}
-
-                      {/* Smooth dark gradient overlay for text readability */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-surface-card via-surface-card/30 to-black/30 pointer-events-none" />
-
-                      {/* Project Index Pill */}
-                      <div className="absolute top-3 left-3 px-2 py-0.5 rounded-md glass border border-white/20 text-[11px] font-mono text-white/90 backdrop-blur-md shadow-sm">
-                        #{String(i + 1).padStart(2, '0')}
+                        {isFeatured && (
+                          <div className="absolute bottom-4 left-4 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-accent backdrop-blur-md">
+                            Featured project
+                          </div>
+                        )}
+                        <div className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white backdrop-blur-md transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-surface-dark">
+                          {project.liveUrl ? <ExternalLink size={17} /> : <Github size={17} />}
+                        </div>
                       </div>
 
-                      {/* Hover action buttons */}
-                      <div className="absolute inset-0 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/50 backdrop-blur-xs">
-                        {project.githubUrl && (
-                          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer"
-                            className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white hover:bg-accent hover:border-accent hover:text-surface-dark transition-all shadow-md hover:scale-110"
-                            aria-label={`View ${project.title} on GitHub`}
-                          >
-                            <Github size={16} />
-                          </a>
-                        )}
-                        {project.liveUrl && (
-                          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
-                            className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white hover:bg-accent hover:border-accent hover:text-surface-dark transition-all shadow-md hover:scale-110"
-                            aria-label={`View live demo of ${project.title}`}
-                          >
-                            <ExternalLink size={16} />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Content */}
-                    <div className="p-5 flex-1 flex flex-col justify-between">
-                      <div>
-                        <h3 className="font-display font-semibold text-gray-900 dark:text-white mb-2 group-hover:text-accent transition-colors leading-snug">
+                      <div className="flex min-h-[230px] flex-col p-5 md:p-6">
+                        <h3 className="mb-3 font-display text-xl font-semibold leading-snug text-gray-900 transition-colors group-hover:text-accent dark:text-white">
                           {project.title}
                         </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed line-clamp-3">
+                        <p className="mb-5 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                           {project.description}
                         </p>
-                      </div>
-                      <div className="flex flex-wrap gap-1.5 pt-2">
-                        {(project.techStack || []).map(t => (
-                          <span key={t} className="tech-badge text-xs">{t}</span>
-                        ))}
+                        <div className="mt-auto flex flex-wrap gap-1.5">
+                          {(project.techStack || []).slice(0, isFeatured ? 8 : 6).map((tech) => (
+                            <span key={tech} className="tech-badge">
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
+                  </a>
+                ) : (
+                  <div className="h-full overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 shadow-lg shadow-black/5 dark:border-surface-border dark:bg-surface-card">
+                    {/* Existing projects remain visible even when no link is configured. */}
+                    {project.image && (
+                      <img src={project.image} alt={`${project.title} project preview`} className="h-52 w-full object-cover" loading="lazy" />
+                    )}
+                    <div className="p-5">
+                      <h3 className="font-display text-xl font-semibold text-gray-900 dark:text-white">{project.title}</h3>
+                      <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">{project.description}</p>
+                    </div>
                   </div>
-                </TiltCard>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-
-          {/* Custom navigation */}
-          <div className="flex items-center justify-center gap-4 mt-4">
-            <button className="swiper-btn-prev w-10 h-10 rounded-full flex items-center justify-center border border-gray-200 dark:border-surface-border text-gray-500 dark:text-gray-400 hover:text-accent hover:border-accent/50 transition-all">
-              <ArrowLeft size={16} />
-            </button>
-            <div className="swiper-pagination-custom flex gap-1" />
-            <button className="swiper-btn-next w-10 h-10 rounded-full flex items-center justify-center border border-gray-200 dark:border-surface-border text-gray-500 dark:text-gray-400 hover:text-accent hover:border-accent/50 transition-all">
-              <ArrowRight size={16} />
-            </button>
-          </div>
+                )}
+              </motion.article>
+            );
+          })}
         </motion.div>
       </div>
     </section>
