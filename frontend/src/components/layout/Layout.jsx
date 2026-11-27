@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import Sidebar from './Sidebar';
 import NeuralBackground from '../effects/NeuralBackground';
 import CursorGlow from '../effects/CursorGlow';
@@ -23,18 +23,7 @@ export default function Layout({ children }) {
       <CursorGlow />
 
       {/* Left Sidebar Navigation */}
-      <Sidebar desktopOpen={sidebarOpen} />
-
-      <button
-        type="button"
-        onClick={() => setSidebarOpen((open) => !open)}
-        className={`fixed top-4 z-[70] hidden h-11 items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 text-gray-700 shadow-sm transition-all duration-300 hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:flex dark:border-surface-border dark:bg-surface-dark dark:text-gray-200 ${sidebarOpen ? 'left-[276px]' : 'left-4'}`}
-        aria-label={sidebarOpen ? 'Hide sidebar' : 'Show sidebar'}
-        title={sidebarOpen ? 'Hide sidebar' : 'Show sidebar'}
-      >
-        {sidebarOpen ? <PanelLeftClose size={18} /> : <PanelLeftOpen size={18} />}
-        <span className="text-xs font-medium">{sidebarOpen ? 'Hide' : 'Menu'}</span>
-      </button>
+      <Sidebar desktopOpen={sidebarOpen} onToggleDesktop={() => setSidebarOpen((open) => !open)} />
 
       {/* Main Content Area */}
       <main className={`relative z-10 min-h-screen transition-[margin] duration-300 ${sidebarOpen ? 'md:ml-64' : 'md:ml-0'}`}>
@@ -43,6 +32,20 @@ export default function Layout({ children }) {
 
       {/* Interactive AI Terminal (Ctrl+K) */}
       <AITerminal />
+
+      {/* Restore sidebar control */}
+      {!sidebarOpen && (
+        <button
+          type="button"
+          onClick={() => setSidebarOpen(true)}
+          className="fixed left-4 top-4 z-[70] hidden h-11 items-center gap-2 rounded-xl border border-gray-200 bg-white/90 px-3 text-gray-700 shadow-sm backdrop-blur-md transition-colors hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:flex dark:border-surface-border dark:bg-surface-dark/90 dark:text-gray-200"
+          aria-label="Show sidebar"
+          title="Show sidebar"
+        >
+          <Menu size={18} />
+          <span className="text-xs font-medium">Menu</span>
+        </button>
+      )}
     </div>
   );
 }

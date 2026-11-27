@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Code2, Heart } from 'lucide-react';
+import { Github, Linkedin, Mail, Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function Footer() {
@@ -7,9 +7,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-2 font-display font-bold text-lg">
-            <div className="w-7 h-7 rounded-lg bg-accent flex items-center justify-center">
-              <Code2 size={14} className="text-surface-dark" />
-            </div>
+            <img src="/logo.png" alt="Simon Leo Alexander logo" className="h-7 w-7 rounded-lg object-contain" />
             <span className="gradient-text">Simon Leo Alexander</span>
           </div>
 

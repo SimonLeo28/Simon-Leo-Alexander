@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
-  Award, BriefcaseBusiness, Code2, Contact, FolderKanban,
-  Home, Menu, Moon, Sun, UserRound, Wrench, X,
+  Award, BriefcaseBusiness, Contact, FolderKanban,
+  Home, Menu, Moon, Sun, PanelLeftClose, PanelLeftOpen, UserRound, Wrench, X,
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 
@@ -17,7 +17,7 @@ const NAV_ITEMS = [
   { label: 'Contact', to: '/contact', icon: Contact },
 ];
 
-export default function Sidebar({ desktopOpen = true }) {
+export default function Sidebar({ desktopOpen = true, onToggleDesktop }) {
   const { isDark, toggle } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
@@ -32,12 +32,14 @@ export default function Sidebar({ desktopOpen = true }) {
         className="mb-8 flex items-center gap-3 rounded-xl px-2 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         aria-label="Go to portfolio home"
       >
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-surface-dark">
-          <Code2 size={20} />
-        </div>
-        <div className="min-w-0">
-          <div className="font-display text-sm font-bold leading-tight text-gray-900 dark:text-white">Simon Leo</div>
-          <div className="truncate text-xs text-gray-500 dark:text-gray-400">Alexander</div>
+        <img src="/logo.png" alt="Simon Leo Alexander logo" className="h-10 w-10 shrink-0 rounded-xl object-contain" />
+        <div className="min-w-0 flex-1">
+          <div className="truncate font-display text-sm font-bold leading-tight text-gray-900 dark:text-white">
+            Simon Leo Alexander
+          </div>
+          <div className="mt-1 truncate text-[9px] font-mono font-bold uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400">
+            AI &amp; FULL STACK DEVELOPER
+          </div>
         </div>
       </NavLink>
 
@@ -84,7 +86,20 @@ export default function Sidebar({ desktopOpen = true }) {
         <div className="pointer-events-none absolute inset-0 grid-bg opacity-50" />
         <div className="pointer-events-none absolute -left-24 top-20 h-64 w-64 rounded-full bg-accent/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-16 left-1/3 h-48 w-48 rounded-full bg-purple-500/10 blur-3xl" />
-        <div className="relative z-10 flex h-full flex-col">{navigation}</div>
+        <div className="relative z-10 flex h-full flex-col">
+          {navigation}
+          {onToggleDesktop && (
+            <button
+              type="button"
+              onClick={(event) => { event.preventDefault(); event.stopPropagation(); onToggleDesktop(); }}
+              className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-gray-200/80 text-gray-500 transition-colors hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:flex dark:border-surface-border/80 dark:text-gray-400"
+              aria-label="Hide sidebar"
+              title="Hide sidebar"
+            >
+              <PanelLeftClose size={15} />
+            </button>
+          )}
+        </div>
       </aside>
 
       <button

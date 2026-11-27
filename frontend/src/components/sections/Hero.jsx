@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, Github, Linkedin, Mail, MapPin, Download } from 'lucide-react';
+import { Github, Linkedin, Mail, MapPin, Download } from 'lucide-react';
 import AIVisionScanner from '../effects/AIVisionScanner';
 import TiltCard from '../effects/TiltCard';
 
@@ -177,22 +177,6 @@ export default function Hero() {
             </motion.div>
           </motion.div>
         </div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        >
-          <span className="text-xs font-mono text-gray-400 dark:text-gray-600 tracking-widest uppercase">Scroll</span>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 1.5 }}
-          >
-            <ArrowDown size={16} className="text-accent" />
-          </motion.div>
-        </motion.div>
       </div>
     </section>
   );
