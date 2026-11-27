@@ -83,7 +83,7 @@ export default function Hero() {
               <motion.a
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.98 }}
-                href="#projects"
+                href="/projects"
                 className="btn-primary"
               >
                 View Projects
@@ -91,7 +91,7 @@ export default function Hero() {
               <motion.a
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.98 }}
-                href="#contact"
+                href="/contact"
                 className="btn-ghost"
               >
                 Get In Touch
