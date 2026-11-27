@@ -15,6 +15,16 @@ const MONGO_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/portfoli
 
 const projects = [
   {
+    title: 'Industrial Vial Inspection & Reporting System',
+    description: 'Internship project for vial manufacturing that synchronizes distributed line inspection data into a central MongoDB reporting platform with batch monitoring, dimensional analytics, rejection reports, live synchronization status, exports, audit logs, and role-based access.',
+    techStack: ['Python', 'Flask', 'Node.js', 'Express.js', 'MongoDB', 'JavaScript', 'Chart.js', 'SSE'],
+    githubUrl: 'https://github.com/SimonLeo28',
+    liveUrl: '',
+    image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&auto=format&fit=crop&q=80',
+    featured: true,
+    order: 1,
+  },
+  {
     title: 'AI-Based Pallet & Case Detection System',
     description: 'Real-time AI-powered pallet and case detection system using YOLO and TensorRT, packaged as an Electron desktop application with live monitoring and reporting features.',
     techStack: ['Python', 'Flask', 'YOLO', 'OpenCV', 'PyAV', 'TensorRT', 'Electron.js'],
@@ -22,7 +32,7 @@ const projects = [
     liveUrl: '',
     image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&auto=format&fit=crop&q=80',
     featured: true,
-    order: 1,
+    order: 2,
   },
   {
     title: 'AI-Powered Agricultural Risk Prediction',
@@ -32,7 +42,7 @@ const projects = [
     liveUrl: '',
     image: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=800&auto=format&fit=crop&q=80',
     featured: true,
-    order: 2,
+    order: 3,
   },
   {
     title: 'AI Currency Detector',
@@ -42,7 +52,7 @@ const projects = [
     liveUrl: '',
     image: 'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?w=800&auto=format&fit=crop&q=80',
     featured: true,
-    order: 3,
+    order: 4,
   },
   {
     title: 'KwickStack',
@@ -52,7 +62,7 @@ const projects = [
     liveUrl: '',
     image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&auto=format&fit=crop&q=80',
     featured: false,
-    order: 4,
+    order: 5,
   },
   {
     title: 'Nexora 2026',
@@ -62,7 +72,7 @@ const projects = [
     liveUrl: '',
     image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=80',
     featured: false,
-    order: 5,
+    order: 6,
   },
   {
     title: 'Plate Smart',
@@ -72,7 +82,7 @@ const projects = [
     liveUrl: '',
     image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800&auto=format&fit=crop&q=80',
     featured: false,
-    order: 6,
+    order: 7,
   },
   {
     title: 'My LifeLine',
@@ -82,7 +92,7 @@ const projects = [
     liveUrl: '',
     image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800&auto=format&fit=crop&q=80',
     featured: false,
-    order: 7,
+    order: 8,
   },
   {
     title: 'NEXGEN',
@@ -92,7 +102,7 @@ const projects = [
     liveUrl: '',
     image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=80',
     featured: false,
-    order: 8,
+    order: 9,
   },
   {
     title: 'International Conference Management',
@@ -102,7 +112,7 @@ const projects = [
     liveUrl: '',
     image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80',
     featured: false,
-    order: 9,
+    order: 10,
   },
   {
     title: 'Jeevan Shanthi',
@@ -112,7 +122,7 @@ const projects = [
     liveUrl: '',
     image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&auto=format&fit=crop&q=80',
     featured: false,
-    order: 10,
+    order: 11,
   },
   {
     title: 'Bike Preference Analytics',
@@ -122,7 +132,7 @@ const projects = [
     liveUrl: '',
     image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&auto=format&fit=crop&q=80',
     featured: false,
-    order: 11,
+    order: 12,
   },
   {
     title: 'Developer Portfolio',
@@ -132,7 +142,7 @@ const projects = [
     liveUrl: '',
     image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&auto=format&fit=crop&q=80',
     featured: false,
-    order: 12,
+    order: 13,
   },
 ];
 

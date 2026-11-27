@@ -144,6 +144,14 @@ const FALLBACK = [
     liveUrl: '',
     image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&auto=format&fit=crop&q=80',
   },
+  {
+    title: 'Industrial Vial Inspection & Reporting System',
+    description: 'Internship project for vial manufacturing that synchronizes distributed line inspection data into a central MongoDB reporting platform with batch monitoring, dimensional analytics, rejection reports, live synchronization status, exports, audit logs, and role-based access.',
+    techStack: ['Python', 'Flask', 'Node.js', 'Express.js', 'MongoDB', 'JavaScript', 'Chart.js', 'SSE'],
+    githubUrl: 'https://github.com/SimonLeo28',
+    liveUrl: '',
+    image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&auto=format&fit=crop&q=80',
+  },
 ];
 
 // Gradient covers per project
